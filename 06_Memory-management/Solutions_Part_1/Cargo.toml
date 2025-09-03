@@ -1,0 +1,31 @@
+[package]
+name = "factorial-stack-overflow"
+version = "0.1.0"
+authors = ["dcabanis <david.cabanis@doulos.com>"]
+edition = "2021"
+
+[dependencies]
+cortex-m = { version = "0.7.7", features = ["inline-asm"] }
+cortex-m-rt = "0.7"
+cortex-m-semihosting = "0.5.0"
+panic-semihosting = "0.6.0"
+
+
+[dependencies.stm32f4xx-hal]
+version = "0.21.0"
+features = ["stm32f405"]
+
+# Set the default for dependencies.
+#[profile.dev.package."*"]
+#opt-level = "s"
+
+[profile.release]
+codegen-units = 1
+incremental = false
+debug = true
+lto = true
+opt-level = "s"
+
+[profile.dev]
+opt-level = 0
+debug = true

@@ -1,0 +1,27 @@
+[package]
+name = "app"
+version = "0.1.0"
+edition = "2024"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[profile.release]
+opt-level = 'z' # max optimizations
+lto = true      #link-time-optimization for further size reduction
+
+[dependencies.stm32f1xx-hal]
+version = "0.10.0"
+features = ["stm32f103", "rt"]
+
+[dependencies]
+cortex-m = "0.7.7"
+cortex-m-rt = "0.7.5"
+nb = "1.1.0"
+embedded-hal = "0.2.7"
+# Panic behaviour, see https://crates.io/keywords/panic-impl for alternatives
+panic-halt = "1.0.0"
+debouncr = "0.2.2"
+heapless = "0.8.0"
+#panic-semihosting = "0.6.0"
+cortex-m-semihosting = "0.5.0"
+fugit = "0.3.7"

@@ -1,0 +1,10 @@
+[build]
+target = "thumbv6m-none-eabi"
+
+[target.thumbv6m-none-eabi]
+rustflags = [ "-C", "link-arg=-Tlink.x", ]
+runner = 'qemu-system-arm -cpu cortex-m0 -machine microbit -nographic -kernel target/thumbv6m-none-eabi/debug/project_management -semihosting-config enable=on,target=native'
+
+[profile.release]
+opt-level = "z"  # Optimize for size
+lto = true

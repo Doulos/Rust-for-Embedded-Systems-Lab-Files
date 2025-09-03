@@ -1,0 +1,14 @@
+[target.thumbv6m-none-eabi]
+rustflags = [
+    "-C", "link-arg=-Tlink.x",
+    # Remove or override the linker arguments
+    #"-C", "link-arg=--no-gc-sections",
+    # (Optional) also disable LTO here
+    #"-C", "lto=false"
+]
+
+[build]
+target = "thumbv6m-none-eabi"
+
+[profile.dev]
+opt-level = 0

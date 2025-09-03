@@ -1,0 +1,28 @@
+[package]
+authors = ["dcabanis <david.cabanis@gmail.com>"]
+edition = "2018"
+readme = "README.md"
+name = "my_rust_lib"
+version = "0.1.0"
+
+# [TODO] Create a library section for my_rust_lib, and define the crate type to be a static library
+[lib]
+name = "my_rust_lib"
+crate-type = ["staticlib"]
+
+[dependencies]
+cortex-m = "0.7.7"
+cortex-m-rt = "0.7.3"
+cortex-m-semihosting = "0.5.0"
+heapless = "0.8.0"
+panic-halt = "0.2.0"
+
+# [TODO] Add the embedded graphics and ssd1306 crates
+embedded-graphics = "0.8.1"
+ssd1306 = "0.8.4"
+
+[dependencies.stm32f1xx-hal]
+version = "0.10.0"
+features = ["stm32f103", "rt"]
+
+

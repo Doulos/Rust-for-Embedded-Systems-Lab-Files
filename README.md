@@ -1,0 +1,1 @@
+- v4 changes the exercise 7 from the cortex-m-quickstart template to the stm32-template
