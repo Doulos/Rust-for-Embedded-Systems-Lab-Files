@@ -2,7 +2,7 @@
 rustflags = [
     "-C", "link-arg=-Tlink.x",
     # Remove or override the linker arguments
-    #"-C", "link-arg=--no-gc-sections",
+    "-C", "link-arg=--no-gc-sections",
     # (Optional) also disable LTO here
     #"-C", "lto=false"
 ]
