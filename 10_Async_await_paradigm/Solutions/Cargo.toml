@@ -1,0 +1,42 @@
+[package]
+name = "embassy-stm32vldiscovery-qemu"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "embassy-stm32vldiscovery-qemu"
+test = false
+bench = false
+
+[dependencies]
+# Embassy async executor in thread mode.
+embassy-executor = { version = "0.6", features = ["arch-cortex-m", "executor-thread"] }
+embassy-sync = "0.6"
+embassy-stm32 = { version = "0.6.0", features = ["stm32f100rb", "memory-x"] }
+embassy-time = { version = "0.3", features = ["generic-queue", "tick-hz-1_000"] }
+embassy-time-driver = "0.1"
+
+# Cortex-M runtime and core peripheral access.
+cortex-m     = { version = "0.7", features = ["critical-section-single-core"] }
+cortex-m-rt  = "0.7"
+critical-section = "1.2"
+
+# Portable atomics for shared state between thread mode and SysTick.
+portable-atomic = { version = "1", features = ["unsafe-assume-single-core"] }
+
+# Semihosting I/O — output appears in the QEMU terminal.
+cortex-m-semihosting = "0.5"
+
+# Panic handler that prints the panic message via semihosting then halts.
+panic-semihosting = "0.6"
+
+[profile.dev]
+opt-level = "s"
+debug = 2
+debug-assertions = true
+
+[profile.release]
+opt-level = "s"
+debug = 2         # keep debug info for probe-rs / GDB
+lto = true
+codegen-units = 1

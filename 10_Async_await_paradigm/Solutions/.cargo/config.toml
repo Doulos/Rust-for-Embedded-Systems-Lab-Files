@@ -1,0 +1,15 @@
+[build]
+target = "thumbv7m-none-eabi"
+
+[target.thumbv7m-none-eabi]
+# QEMU runner for the STM32VLDISCOVERY machine.
+# Exit QEMU with: Ctrl-A then X
+runner = "qemu-system-arm -machine stm32vldiscovery -nographic -semihosting-config enable=on,target=native -kernel"
+
+rustflags = [
+    # cortex-m-rt's link.x is the entry point; it pulls in memory.x automatically.
+    "-C", "link-arg=-Tlink.x",
+]
+
+# Uncomment to use probe-rs for real hardware instead of QEMU:
+# runner = "probe-rs run --chip STM32F100RBTx"
