@@ -16,7 +16,6 @@ SECTIONS
     LONG(ORIGIN(SRAM) + LENGTH(SRAM));
 
     /* Second entry: reset vector */
-    /* [TODO 3.4] Add a keep directive to keep the reset vector */
     KEEP(*(.vector_table.reset_vector));
 
     /* [TODO 3.1] Add as a wild card to select code sections for the linked objects */
