@@ -131,6 +131,7 @@ static EXCEPTIONS: [Vector; 15] = [
     Vector { handler: sys_tick },
 ];
 
+#[unsafe(no_mangle)]
 pub unsafe extern "C" fn NMI() {
     hprintln!("NMI handler"); // You need to implement this function according to your application's logic
     loop {}
